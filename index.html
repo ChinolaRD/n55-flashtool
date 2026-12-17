@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08111c">
+<meta name="description" content="N55 FlashTool — BMW diagnostics and tuning workspace">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>N55 FlashTool</title>
+<style>
+:root{color-scheme:dark;--bg:#07101a;--panel:#101d2b;--line:#203246;--cyan:#51d7ff;--muted:#9aabba;--green:#62e0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#142d43 0,transparent 34%),var(--bg);color:#f2f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#07101aeF;backdrop-filter:blur(14px);z-index:2}
+.brand{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:800}.vehicle{font-size:22px;font-weight:800;margin-top:7px}.sub{font-size:13px;color:var(--muted);margin-top:4px}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.hero{padding:20px;border:1px solid #24465c;border-radius:20px;background:linear-gradient(135deg,#103047,#101a29 72%);margin-bottom:20px}
+.hero small{color:#a8c7d8}.hero h1{font-size:26px;margin:8px 0}.hero p{color:#c2d1dc;line-height:1.45;font-size:14px;margin-bottom:0}
+.section{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:15px;min-height:116px;text-align:left;color:inherit}
+.tile .ico{font-size:23px}.tile b{display:block;margin-top:10px}.tile span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pill{font-size:10px;font-weight:800;color:#ffd27d;background:#59401c55;padding:6px 8px;border-radius:30px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.metric{font-size:24px;font-weight:800}.tabs{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#091522f2;border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:3}
+.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px}.tabs button.active{color:var(--cyan)}
+button{font:inherit;cursor:pointer}.primary{background:var(--cyan);color:#03111a;border:0;border-radius:12px;padding:12px 15px;font-weight:800;width:100%;margin-top:12px}
+input,select{width:100%;background:#091522;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;margin:6px 0 12px}
+.hidden{display:none}.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+footer{text-align:center;color:#728394;font-size:10px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="brand">N55 FLASHTOOL · MOBILE</div><div class="vehicle">BMW F10 535i xDrive</div><div class="sub">2016 · N55 · Personal vehicle profile</div></header>
+<main>
+<section id="home">
+ <div class="hero"><small>ULTIMATE BMW WORKSPACE</small><h1>One garage. One toolkit.</h1><p>Diagnóstico, coding, motor, transmisión, xDrive y registros en una sola aplicación.</p></div>
+ <div class="section">WORKSPACES</div>
+ <div class="grid">
+  <button class="tile" onclick="show('diagnostics')"><div class="ico">🩺</div><b>Diagnostics</b><span>DME · EGS · DSC · ACSM</span></button>
+  <button class="tile" onclick="show('coding')"><div class="ico">🎛️</div><b>Coding</b><span>CAFD · Expert Mode · backups</span></button>
+  <button class="tile" onclick="show('engine')"><div class="ico">⚙️</div><b>Engine / DME</b><span>N55 · calibration workspace</span></button>
+  <button class="tile" onclick="show('transmission')"><div class="ico">🔩</div><b>Transmission</b><span>EGS · shift calibration</span></button>
+  <button class="tile" onclick="show('xdrive')"><div class="ico">🚘</div><b>xDrive</b><span>VTG · AWD diagnostics</span></button>
+  <button class="tile" onclick="show('logging')"><div class="ico">📈</div><b>Data Logging</b><span>Sessions · charts · export</span></button>
+ </div>
+ <div class="section">VEHICLE CONNECTION</div>
+ <div class="card"><div class="row"><b>Adapter status</b><span class="pill">DEMO ONLY</span></div><p class="note">No conectado. Esta PWA todavía no se comunica con el vehículo ni con el cable ENET.</p><button class="primary" onclick="show('connect')">Configure connection</button></div>
+ <div class="section">LIVE DATA PREVIEW</div>
+ <div class="grid">
+  <div class="card"><div class="note">ENGINE RPM</div><div class="metric">—</div><div class="note">Esperando conexión real</div></div>
+  <div class="card"><div class="note">BOOST PRESSURE</div><div class="metric">—</div><div class="note">Esperando conexión real</div></div>
+ </div>
+</section>
+<section id="page" class="hidden">
+ <div class="row"><div><div class="brand" id="eyebrow">WORKSPACE</div><h2 id="pagetitle">Module</h2></div><button onclick="show('home')" style="background:#17283a;color:#fff;border:1px solid #294158;border-radius:10px;padding:9px 12px">Back</button></div>
+ <div class="card" id="pagebody"></div>
+</section>
+<footer>N55 FlashTool preview · Local-first concept · No ECU commands are sent</footer>
+</main>
+<nav class="tabs">
+<button class="active" onclick="show('home',this)">⌂<br>Garage</button>
+<button onclick="show('diagnostics',this)">◎<br>Modules</button>
+<button onclick="show('connect',this)">⌁<br>Connect</button>
+<button onclick="show('about',this)">ⓘ<br>Project</button>
+</nav>
+<script>
+const content={
+diagnostics:["DIAGNOSTICS","Module scan","<div class='listitem'><b>DME</b><div class='note'>Engine control · Read-only discovery planned</div></div><div class='listitem'><b>EGS</b><div class='note'>Transmission control · Not connected</div></div><div class='listitem'><b>DSC / ACSM / VTG</b><div class='note'>Chassis and safety modules · Not connected</div></div><p class='note'>Fault reading, clearing and live values are not implemented in this preview.</p>"],
+coding:["CODING","BMW Coding Studio","<div class='listitem'><b>CAFD / FDL explorer</b><div class='note'>Planned: read coding data and create backups.</div></div><div class='listitem'><b>Expert Mode</b><div class='note'>Planned: validated coding parameters with rollback.</div></div><p class='note'>No coding changes can be written from this preview.</p>"],
+engine:["N55 ENGINE","DME Tuning Studio","<div class='listitem'><b>ECU identification</b><div class='note'>Read HWEL / BTLD / SWFL after protocol validation.</div></div><div class='listitem'><b>Calibration library</b><div class='note'>Original and custom files, compatibility metadata.</div></div><p class='note'>No ECU reading or flashing is implemented.</p>"],
+transmission:["EGS","Transmission Studio","<div class='listitem'><b>EGS diagnostics</b><div class='note'>Faults and identity planned.</div></div><div class='listitem'><b>Shift calibration</b><div class='note'>Only validated, compatible calibration workflows.</div></div><p class='note'>No transmission programming or adaptation reset.</p>"],
+xdrive:["XDRIVE","AWD Studio","<div class='listitem'><b>VTG diagnostics</b><div class='note'>Transfer-case status and fault data planned.</div></div><div class='listitem'><b>AWD monitoring</b><div class='note'>Available sensor values after protocol support.</div></div><p class='note'>No xDrive mode changes in this preview.</p>"],
+logging:["DATA LOGGING","Session Recorder","<div class='listitem'><b>New session</b><div class='note'>Local timestamped sensor recording planned.</div></div><div class='listitem'><b>Export</b><div class='note'>CSV / JSON export planned.</div></div><p class='note'>Displayed values are not live vehicle readings.</p>"],
+connect:["CONNECTIONS","Adapter manager","<label class='note'>Adapter type</label><select><option>ENET Ethernet (first target)</option><option>Wi-Fi OBD adapter (model-specific)</option><option>Bluetooth LE (GATT model-specific)</option><option>USB / accessory (iOS restrictions)</option></select><label class='note'>Gateway IP (placeholder only)</label><input value='169.254.1.1'><label class='note'>TCP port (placeholder only)</label><input value='6801'><p class='note'>The browser cannot open a raw TCP socket to ENET. A native iOS app and a verified BMW HSFZ implementation are required.</p>"],
+about:["PROJECT","N55 FlashTool roadmap","<div class='listitem'>✓ Mobile UI prototype</div><div class='listitem'>□ Native ENET transport</div><div class='listitem'>□ Read-only HSFZ / UDS</div><div class='listitem'>□ Module discovery and DTC decoding</div><div class='listitem'>□ Live data and logging</div><div class='listitem'>□ Coding backups and validated writes</div><div class='listitem'>□ DME / EGS programming and recovery</div><p class='note'>Core concept: free diagnostics foundation, optional advanced features. No proprietary vendor maps or code included.</p>"]
+};
+function show(id,btn){document.getElementById('home').classList.toggle('hidden',id!=='home');document.getElementById('page').classList.toggle('hidden',id==='home');if(id!=='home'){let x=content[id]||content.about;document.getElementById('eyebrow').textContent=x[0];document.getElementById('pagetitle').textContent=x[1];document.getElementById('pagebody').innerHTML=x[2];}document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
